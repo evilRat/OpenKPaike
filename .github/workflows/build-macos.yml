@@ -28,15 +28,35 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Build macOS application
-        run: bash build-macos.sh
+        id: build
+        shell: bash
+        run: |
+          set +e
+          bash build-macos.sh > build-macos.log 2>&1
+          status=$?
+          cat build-macos.log
+          if [[ $status -ne 0 ]]; then
+            summary="$(tail -n 12 build-macos.log | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g')"
+            echo "::error title=macOS build failed::${summary}"
+          fi
+          exit $status
+
+      - name: Upload build diagnostics
+        if: always() && steps.build.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenKPaike-build-log-${{ matrix.arch }}
+          path: build-macos.log
+          if-no-files-found: warn
+          compression-level: 0
 
       - name: Verify application architecture
         run: |
