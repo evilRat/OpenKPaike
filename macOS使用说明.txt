@@ -1,0 +1,25 @@
+OpenK 排课 macOS 构建包
+
+运行环境：
+- macOS 11 或更高版本
+- Python 3.10 或更高版本
+- 首次构建需要联网下载 Python 依赖
+
+构建步骤：
+1. 解压本文件所在压缩包。
+2. 打开“终端”，进入解压后的目录。
+3. 运行：bash build-macos.sh
+4. 构建完成后，应用位于：dist/OpenKPaike.app
+5. 可分发压缩包位于：dist/OpenKPaike-macOS-<架构>.zip
+
+账号自动填写：
+- 将 login.example.json 复制为 login.json，填写账号和密码。
+- macOS 版可把 login.json 放在应用同目录，或放到：
+  ~/Library/Application Support/OpenKPaike/login.json
+- login.json 是明文文件，不要发给其他人。
+
+说明：
+- Apple Silicon 会生成 arm64 应用，Intel Mac 会生成 x86_64 应用。
+- 构建脚本会进行 ad-hoc 签名。
+- 从网络下载后如被系统拦截，请在 Finder 中右键 OpenKPaike.app，选择“打开”。
+- 如果要面向不受信任用户公开分发，需要 Apple Developer ID 证书和公证。

@@ -1,0 +1,54 @@
+name: Build macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: macOS ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build macOS application
+        run: bash build-macos.sh
+
+      - name: Verify application architecture
+        run: |
+          BINARY="dist/OpenKPaike.app/Contents/MacOS/OpenKPaike"
+          test -x "$BINARY"
+          lipo -archs "$BINARY"
+          test -f "dist/OpenKPaike-macOS-$(uname -m).zip"
+
+      - name: Upload macOS package
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenKPaike-macOS-${{ matrix.arch }}
+          path: dist/OpenKPaike-macOS-*.zip
+          if-no-files-found: error
+          compression-level: 0

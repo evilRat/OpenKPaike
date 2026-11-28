@@ -1,0 +1,29 @@
+# Local credentials
+login.json
+login.*.json
+!login.example.json
+*.token
+*TOKEN*
+
+# User schedules, generated results, and reports
+*.xlsx
+!排课模板.xlsx
+*排课结果*
+schedules*.json
+paike-report-*.md
+*.log
+/$null
+
+# Build and runtime artifacts
+build/
+dist/
+dist-fixed/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.zip
+
+# OS metadata
+.DS_Store
+Thumbs.db
