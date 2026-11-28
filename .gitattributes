@@ -3,6 +3,7 @@
 *.yml text eol=lf
 *.sh text eol=lf
 *.command text eol=lf
+*.spec text eol=lf
 *.bat text eol=crlf
 *.ps1 text eol=crlf
 *.xlsx binary
